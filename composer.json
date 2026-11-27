@@ -1,0 +1,62 @@
+{
+    "name": "lara-well/filament-language-switcher",
+    "description": "Language switcher for Filament 5 panels: the language of the browser, a choice remembered in a cookie, languages from lara-well/language.",
+    "type": "library",
+    "version": "0.1.0",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "filament",
+        "lara-well",
+        "language",
+        "locale"
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../*"
+        }
+    ],
+    "require": {
+        "php": "^8.5",
+        "ext-intl": "*",
+        "filament/filament": "^5.0",
+        "lara-well/language-filament": "^0.1"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.15",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^11.3",
+        "pestphp/pest": "^5.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Larawell\\FilamentLanguageSwitcher\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Larawell\\FilamentLanguageSwitcher\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Larawell\\FilamentLanguageSwitcher\\Providers\\LanguageSwitcherServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

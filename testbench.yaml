@@ -1,0 +1,3 @@
+# Read by Larastan (and Testbench): the analysed application knows the views of the package.
+providers:
+  - Larawell\FilamentLanguageSwitcher\Providers\LanguageSwitcherServiceProvider
