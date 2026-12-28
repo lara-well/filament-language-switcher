@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A request to the switcher without the field `language` is refused as invalid; it ended with a server error.
 - The top bar shows the short code of the current language next to the globe (`SK`; `EN-GB` when two variants of a language are enabled).
 - The service provider moved to `Larawell\FilamentLanguageSwitcher\Providers\LanguageSwitcherServiceProvider` (package discovery finds it; update a manual registration).
 

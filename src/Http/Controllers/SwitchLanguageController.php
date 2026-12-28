@@ -22,8 +22,9 @@ final class SwitchLanguageController
 
     public function __invoke(Request $request): RedirectResponse
     {
+        // Present: a request without the field (a robot, an old form) says nothing, so it changes nothing.
         /** @var array{language: ?string} $data */
-        $data = $request->validate(['language' => ['nullable', 'string', new EnabledLanguage]]);
+        $data = $request->validate(['language' => ['present', 'nullable', 'string', new EnabledLanguage]]);
         $cookie = LanguageSwitcherPlugin::current()->getCookieName();
 
         Cookie::queue($data['language'] === null

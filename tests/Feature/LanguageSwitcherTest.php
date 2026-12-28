@@ -198,6 +198,15 @@ describe('switching', function (): void {
             ->assertCookieMissing(LanguageSwitcherPlugin::COOKIE);
     });
 
+    it('refuses a request that names no language and keeps the choice', function (): void {
+        $this->withUnencryptedCookie(LanguageSwitcherPlugin::COOKIE, 'en-US')
+            ->from(LOGIN)
+            ->post(SWITCH_URL)
+            ->assertRedirect(LOGIN)
+            ->assertSessionHasErrors('language')
+            ->assertCookieMissing(LanguageSwitcherPlugin::COOKIE);
+    });
+
     it('never redirects to another host', function (): void {
         $this->from('https://evil.example/login')
             ->post(SWITCH_URL, ['language' => 'en-US'])
